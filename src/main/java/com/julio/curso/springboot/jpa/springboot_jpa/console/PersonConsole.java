@@ -11,71 +11,73 @@ import com.julio.curso.springboot.jpa.springboot_jpa.entities.Person;
 import com.julio.curso.springboot.jpa.springboot_jpa.services.PersonService;
 
 @Component
-public class PersonConsole implements CommandLineRunner{
+public class PersonConsole implements CommandLineRunner {
 
-    private final PersonService objPersonService;
+	private final PersonService objPersonService;
 
-    public PersonConsole(PersonService objPersonService){
-        this.objPersonService = objPersonService;
-    }
+	public PersonConsole(PersonService objPersonService) {
+		this.objPersonService = objPersonService;
+	}
 
-    private Scanner sc = new Scanner(System.in);
+	private Scanner sc = new Scanner(System.in);
 
-    @Override
-    public void run(String... args) throws Exception {
-        this.menuOptions();
-    }
+	@Override
+	public void run(String... args) throws Exception {
+		this.menuOptions();
+	}
 
-    public void menuOptions(){
-        boolean band = false;
-        String opc;
-        while(!band){
-            System.out.println("1 - create\n2 - read all\n3 - update\n4 - delete\n5 - exit");
-            opc = sc.nextLine().trim();
-            switch (opc) {
-                case "1":
-                    this.createPerson();
-                    break;
-                case "2":
-                    this.listAll();;
-                    break;
-                case "3":
-                    this.updatePerson();
-                    break;
-                case "4":
-                    this.deletePerson();
+	public void menuOptions() {
+		boolean band = false;
+		String opc;
+		while (!band) {
+			System.out.println("1 - create\n2 - read all\n3 - update\n4 - delete\n5 - exit");
+			opc = sc.nextLine().trim();
+			switch (opc) {
+				case "1":
+					this.createPerson();
+					break;
+				case "2":
+					this.listAll();
+					break;
+				case "3":
+					this.updatePerson();
+					break;
+				case "4":
+					this.deletePerson();
 				case "5":
 					band = true;
 					break;
-                default:
-                    break;
-            }
-        }
-    }
+				default:
+					System.out.println("invalited option");
+					break;
+			}
+		}
+	}
 
-    private Person readScanner(){
-			System.out.println("digitize your name");
-            String name = sc.nextLine();
-			System.out.println("digitize your lastname");
-            String lastname = sc.nextLine();
-			System.out.println("digitize your favorita languague programming");
-            String language = sc.nextLine();
-			return new Person(null,name,lastname,language);
-        
-    }
+	private Person readScanner() {
+		System.out.println("digitize your name");
+		String name = sc.nextLine();
+		System.out.println("digitize your lastname");
+		String lastname = sc.nextLine();
+		System.out.println("digitize your favorita languague programming");
+		String language = sc.nextLine();
+		return new Person(null, name, lastname, language);
 
-    public void createPerson(){
-        Person objPerson = this.readScanner();
-        objPersonService.create(objPerson);
-        objPersonService.findById(objPerson.getId()).ifPresentOrElse(person -> System.out.println(person), () -> System.out.println("No se registro correctamente"));
-    }
+	}
 
-	public void listAll(){
+	public void createPerson() {
+		Person objPerson = this.readScanner();
+		objPersonService.create(objPerson);
+		objPersonService.findById(objPerson.getId()).ifPresentOrElse(person -> System.out.println(person),
+				() -> System.out.println("No se registro correctamente"));
+	}
+
+	public void listAll() {
 		List<Person> objList = objPersonService.findAll();
 		objList.stream().forEach(person -> System.out.println(person));
 	}
 
-	public void updatePerson(){
+	public void updatePerson() {
 		System.out.println("enter the id to search");
 		OptionalLong optionalLong = this.validLong();
 
@@ -84,16 +86,17 @@ public class PersonConsole implements CommandLineRunner{
 		Person objPerson = objPersonService.findById(id).orElseThrow(() -> new RuntimeException("unidentified person"));
 
 		System.out.println(objPerson.toString());
-		System.out.println("what will you update the person?\n1 - Name\n2 -lastname\n3 - language programming\nenter your option");
+		System.out.println(
+				"what will you update the person?\n1 - Name\n2 -lastname\n3 - language programming\nenter your option");
 		String opc = sc.nextLine().trim();
 
-		if(!this.menuOptionUpdate(objPerson, opc))
+		if (!this.menuOptionUpdate(objPerson, opc))
 			return;
 
 		System.out.println(objPersonService.update(objPerson));
 	}
 
-	public void deletePerson(){
+	public void deletePerson() {
 		System.out.println("enter the id to search");
 		OptionalLong optionalLong = this.validLong();
 
@@ -102,40 +105,42 @@ public class PersonConsole implements CommandLineRunner{
 		Person objPerson = objPersonService.findById(id).orElseThrow(() -> new RuntimeException("unidentified person"));
 		System.out.println(objPerson.toString());
 
-		if(objPersonService.delete(objPerson)){
-            System.out.println("successful removal");
-        }else{
-            System.out.println("Failed deletion");
-        }
-	}
-
-	public OptionalLong validLong(){
-		try{
-			return OptionalLong.of(Long.parseLong(sc.nextLine().trim()));
-		}catch(NumberFormatException e){
-			System.out.println("the id must be a number");
-			return OptionalLong.empty() ;
+		if (objPersonService.delete(objPerson)) {
+			System.out.println("successful removal");
+		} else {
+			System.out.println("Failed deletion");
 		}
 	}
 
-	private boolean menuOptionUpdate(Person objPerson2, String opc){
-		switch (opc) {
-				case "1":
-					System.out.println("enter the name");
-					objPerson2.setName(sc.nextLine());
-					break;
-			    case "2":
-					System.out.println("enter the lastname");
-					objPerson2.setLastname(sc.nextLine());
-					break;
-			    case "3":
-					System.out.println("enter the lenguague programming");
-					objPerson2.setProgrammingLanguage(sc.nextLine());
-					break;
-			
-				default:System.err.println("invalited option"); return false;
-			}
-			return true;
+	public OptionalLong validLong() {
+		try {
+			return OptionalLong.of(Long.parseLong(sc.nextLine().trim()));
+		} catch (NumberFormatException e) {
+			System.out.println("the id must be a number");
+			return OptionalLong.empty();
+		}
 	}
-    
+
+	private boolean menuOptionUpdate(Person objPerson2, String opc) {
+		switch (opc) {
+			case "1":
+				System.out.println("enter the name");
+				objPerson2.setName(sc.nextLine());
+				break;
+			case "2":
+				System.out.println("enter the lastname");
+				objPerson2.setLastname(sc.nextLine());
+				break;
+			case "3":
+				System.out.println("enter the lenguague programming");
+				objPerson2.setProgrammingLanguage(sc.nextLine());
+				break;
+
+			default:
+				System.err.println("invalited option");
+				return false;
+		}
+		return true;
+	}
+
 }
