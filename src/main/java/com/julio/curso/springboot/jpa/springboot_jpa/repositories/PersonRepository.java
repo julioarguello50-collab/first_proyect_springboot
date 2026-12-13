@@ -1,0 +1,25 @@
+package com.julio.curso.springboot.jpa.springboot_jpa.repositories;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+
+import com.julio.curso.springboot.jpa.springboot_jpa.entities.Person;
+
+public interface PersonRepository  extends CrudRepository<Person,Long>{
+    
+    List<Person> findByProgrammingLanguage(String programmingLanguage);
+
+    @Query("select p from Person p where mod(p.id,2)= 0")
+    List<Person> findByModId();
+
+    @Query("select p.name,p.programmingLanguage from Person p")
+    List<Object[]> fetchPersonValue();
+
+    @Query("select p from Person p where p.name = ?1")
+    List<Person> findOneName(String name);
+
+    @Query("select p from Person p where p.name like %?1%")
+    List<Person> findOneLikeName(String Name);//metodo para buscar nombres por palabras cortas o incompletas como un buscador
+}
