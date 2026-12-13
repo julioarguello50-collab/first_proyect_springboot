@@ -41,6 +41,8 @@ public class PersonConsole implements CommandLineRunner{
                 case "3":
                     this.deletePerson();
                     break;
+                case "4":
+                    band = true;
                 default:
                     break;
             }
@@ -76,7 +78,7 @@ public class PersonConsole implements CommandLineRunner{
 		System.out.println("what will you update the person?\n1 - Name\n2 -lastname\n3 - language programming\nenter your option");
 		String opc = sc.nextLine().trim();
 
-		if(!this.menuOption(objPerson, opc))
+		if(!this.menuOptionUpdate(objPerson, opc))
 			return;
 
 		System.out.println(objPersonService.update(objPerson));
@@ -107,7 +109,7 @@ public class PersonConsole implements CommandLineRunner{
 		}
 	}
 
-	private boolean menuOption(Person objPerson2, String opc){
+	private boolean menuOptionUpdate(Person objPerson2, String opc){
 		switch (opc) {
 				case "1":
 					System.out.println("enter the name");
