@@ -1,5 +1,6 @@
 package com.julio.curso.springboot.jpa.springboot_jpa.console;
 
+import java.util.List;
 import java.util.OptionalLong;
 import java.util.Scanner;
 
@@ -29,20 +30,23 @@ public class PersonConsole implements CommandLineRunner{
         boolean band = false;
         String opc;
         while(!band){
-            System.out.println("1 - create\n2 - update\n3 - delete\n4 - exit");
+            System.out.println("1 - create\n2 - read all\n3 - update\n4 - delete\n5 - exit");
             opc = sc.nextLine().trim();
             switch (opc) {
                 case "1":
                     this.createPerson();
                     break;
                 case "2":
-                    this.updatePerson();
+                    this.listAll();;
                     break;
                 case "3":
-                    this.deletePerson();
+                    this.updatePerson();
                     break;
                 case "4":
-                    band = true;
+                    this.deletePerson();
+				case "5":
+					band = true;
+					break;
                 default:
                     break;
             }
@@ -65,6 +69,11 @@ public class PersonConsole implements CommandLineRunner{
         objPersonService.create(objPerson);
         objPersonService.findById(objPerson.getId()).ifPresentOrElse(person -> System.out.println(person), () -> System.out.println("No se registro correctamente"));
     }
+
+	public void listAll(){
+		List<Person> objList = objPersonService.findAll();
+		objList.stream().forEach(person -> System.out.println(person));
+	}
 
 	public void updatePerson(){
 		System.out.println("enter the id to search");

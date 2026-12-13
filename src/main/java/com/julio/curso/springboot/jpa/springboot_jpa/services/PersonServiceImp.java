@@ -26,6 +26,12 @@ public class PersonServiceImp implements PersonService {
         return person;
 	}
 
+	@Override
+	@Transactional(readOnly = true)
+	public List<Person> findAll(){
+		return (List<Person>) objPersonRepository.findAll();
+	}
+
 	@Transactional
 	public Person update(Person objPerson){
 		if(!objPersonRepository.existsById(objPerson.getId())){
