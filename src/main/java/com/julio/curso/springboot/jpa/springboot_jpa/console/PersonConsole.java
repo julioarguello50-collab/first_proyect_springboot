@@ -1,6 +1,7 @@
 package com.julio.curso.springboot.jpa.springboot_jpa.console;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.Scanner;
 
@@ -44,6 +45,7 @@ public class PersonConsole implements CommandLineRunner {
 					break;
 				case "4":
 					this.deletePerson();
+					break;
 				case "5":
 					band = true;
 					break;
@@ -74,7 +76,11 @@ public class PersonConsole implements CommandLineRunner {
 
 	public void listAll() {
 		List<Person> objList = objPersonService.findAll();
-		objList.stream().forEach(person -> System.out.println(person));
+		if (objList.isEmpty()) {
+			System.out.println("La lista esta vacia");
+			return;
+		}
+		objList.forEach(person -> System.out.println(person));
 	}
 
 	public void updatePerson() {
@@ -142,5 +148,20 @@ public class PersonConsole implements CommandLineRunner {
 		}
 		return true;
 	}
+
+	/*
+	 * public void newPerson() {
+	 * System.out.println("enter the id to search");
+	 * OptionalLong optionalLong = this.validLong();
+	 * 
+	 * Long id = optionalLong.getAsLong();
+	 * 
+	 * Object[] objObject = (Object[]) objPersonService.personFindById(id);
+	 * System.out.println("Person:\n id = " + objObject[0] + "\n name = " +
+	 * objObject[1] + "\n lastname "
+	 * + objObject[2] + "\n programming = " + objObject[3]);
+	 * } no usar solo se uso para entender el funcionamiento de las consultas
+	 * personalizadas
+	 */
 
 }
