@@ -43,4 +43,7 @@ public interface PersonRepository extends CrudRepository<Person, Long> {
 
     @Query("select lowe(p.name) from Person p")
     List<String> findAllLowe();
+
+    @Query("select p.name from Person p")
+    List<String> github();
 }
