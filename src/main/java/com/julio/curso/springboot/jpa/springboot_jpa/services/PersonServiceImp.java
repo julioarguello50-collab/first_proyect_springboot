@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.julio.curso.springboot.jpa.springboot_jpa.dto.PersonDTO;
 import com.julio.curso.springboot.jpa.springboot_jpa.entities.Person;
 import com.julio.curso.springboot.jpa.springboot_jpa.repositories.PersonRepository;
 
@@ -108,6 +109,11 @@ public class PersonServiceImp implements PersonService {
 			System.out.println(person.toString());
 		}
 	}
+
+	 @Transactional(readOnly = true)
+	 public List<PersonDTO> findAllPersonDto(){
+		return objPersonRepository.findAllPersonDto();
+	 }
 
 	@Transactional(readOnly = true)
 	public Object personFindById(Long id) {

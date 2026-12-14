@@ -1,7 +1,6 @@
 package com.julio.curso.springboot.jpa.springboot_jpa.console;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.Scanner;
 
@@ -163,5 +162,11 @@ public class PersonConsole implements CommandLineRunner {
 	 * } no usar solo se uso para entender el funcionamiento de las consultas
 	 * personalizadas
 	 */
+
+	/*public void newPerson() {
+		System.out.println("Consulta de pobla y devuelve objeto dto de una clase personalida");
+		List<String> objList = objPersonService.findAll();
+		objList.forEach(person -> System.out.println(person));
+	}*/
 
 }

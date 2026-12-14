@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
+import com.julio.curso.springboot.jpa.springboot_jpa.dto.PersonDTO;
 import com.julio.curso.springboot.jpa.springboot_jpa.entities.Person;
 
 public interface PersonRepository extends CrudRepository<Person, Long> {
@@ -26,4 +27,20 @@ public interface PersonRepository extends CrudRepository<Person, Long> {
 
     @Query("select p.id, p.name, p.lastname, p.programmingLanguage from Person p where p.id = ?1")
     Object personFindById(Long id);
+
+    //consulta JPQL
+    @Query("select new com.julio.curso.springboot.jpa.springboot_jpa.dto.PersonDTO(p.name,p.lastname) from Person p")
+    List<PersonDTO> findAllPersonDto();
+
+    @Query("select distinct(p.programmingLanguage) from Person p")
+    List<String> findAllProgramming_language();
+
+    @Query("select concat(p.name, '',p.lastname) from Person p")
+    List<String> findAllConcat();
+
+    @Query("select upper(p.name) from Person p")
+    List<String> findAllUpper();
+
+    @Query("select lowe(p.name) from Person p")
+    List<String> findAllLowe();
 }
