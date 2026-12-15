@@ -2,6 +2,7 @@ package com.julio.curso.springboot.jpa.springboot_jpa.repositories;
 
 import java.util.List;
 
+import org.hibernate.internal.util.Optional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
@@ -64,5 +65,27 @@ public interface PersonRepository extends CrudRepository<Person, Long> {
 
     @Query("select max(p.id) from Person p")
     Long findCountMax();
+
+    @Query("select p.name,length(p.name) from Person p")
+    List<Object[]> findAllNameLength();
+
+    @Query("select min(length(p.name)) from Person p")
+    Integer findAllMinLength();
+
+    @Query("select max(length(p.name)) from Person p")
+    Integer findAllMaxLength();
+
+    @Query("select min(p.id), max(p.id), sum(p.id), avg(length(p.name)), count(p.id) from Persons p")
+    Object[] findAllAgregationFunction();
+
+    //subQuery
+    @Query("select p.name,length(p.name) from Person p where length(p.name) = (select min(length(p.name)) from Person p)")
+    List<Object[]> findAllSubQueryName();
+
+    @Query("select p from Person p where p.id = (select max(p.id) from Person p)")
+    Optional<Person> findSubQueryLastRegistration();
+
+    @Query("select p from Person p where p.id in (?1)")
+    List<Person> findSubQueryPersonByIds(List<Long> objList);
 
 }
