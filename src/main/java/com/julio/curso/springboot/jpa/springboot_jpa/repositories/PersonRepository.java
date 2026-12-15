@@ -44,6 +44,25 @@ public interface PersonRepository extends CrudRepository<Person, Long> {
     @Query("select lowe(p.name) from Person p")
     List<String> findAllLowe();
 
-    @Query("select p.name from Person p")
-    List<String> github();
+    @Query("select p from Person p where p.id between 2 and 5")
+    List<Person> findAllBetween();
+
+    @Query("select p from Person p where p.name between ?1 and ?2")
+    List<Person> findAllBetweenString(String c1,String c2);
+
+    @Query("select p from Person p order by id")
+    List<Person> findAllOrderBy();
+
+    @Query("select p from Person p where p.name between ?1 and ?2 order by p.name")
+    List<Person> findAllOrderByName(String c1,String c2);
+
+    @Query("select count(p) from Person p")
+    Long findCountRow();
+
+    @Query("select min(p.id) from Person p")
+    Long findCountMin();
+
+    @Query("select max(p.id) from Person p")
+    Long findCountMax();
+
 }
