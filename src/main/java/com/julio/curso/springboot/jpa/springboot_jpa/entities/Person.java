@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "persons")
-public class Person {
+public class Person extends Audit {
     
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)//el id se generera secuencial mente
@@ -22,6 +22,7 @@ public class Person {
     private String programmingLanguage;
     //cuando se usa camelCase aqui si se indica el nombre de la columna para la BDD usando snake_case
     
+
     public Person() {
     }
     
@@ -59,17 +60,9 @@ public class Person {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Person{");
-        sb.append("id=").append(id);
-        sb.append(", name=").append(name);
-        sb.append(", lastname=").append(lastname);
-        sb.append(", programmingLanguage=").append(programmingLanguage);
-        sb.append('}');
-        return sb.toString();
+        return "Person [id=" + id + ", name=" + name + ", lastname=" + lastname + ", programmingLanguage="
+                + programmingLanguage + ", createTime=" + this.getCreateTime() + ", updateTime=" + this.getUpdateTime() 
+                +", deleteTime = "+this.getDeleteTime()+ "]";
     }
-
-
-
     
 }
